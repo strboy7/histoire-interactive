@@ -1,3 +1,14 @@
+import { story } from "./modules/story.js";
+
+// Vérifie les destinations de chaque choix.
+Object.values(story).forEach((etape) => {
+    etape.choices.forEach((choix) => {
+        if (!story[choix.nextStep]) {
+            console.error("Destination introuvable :", choix.nextStep);
+        }
+    });
+});
+
 const formulaire = document.querySelector("form");
 const champPrenom = document.querySelector("#playerName");
 const choixPartie = document.querySelector("#choixPartie");
