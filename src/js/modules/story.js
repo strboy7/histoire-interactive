@@ -347,6 +347,7 @@ export const story = {
         copie: {
         title: "La copie des fichiers",
         text: "Tu branches la clé USB et copies les fichiers suspects. Une fois le transfert terminé, tu découvres un dossier caché contenant des informations sur le sabotage.",
+        item: "cleUSB",
         choices: [
             {
                 text: "Lire les informations",

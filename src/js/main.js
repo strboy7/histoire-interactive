@@ -1,7 +1,7 @@
 import { resetSession, deletePlayerState } from "./modules/storage.js";
 import { story } from "./modules/story.js";
 import { displayStep } from "./modules/ui.js";
-import { startGame, goToStep, recordChoice, saveGame, finishGame } from "./modules/game.js";
+import { startGame, goToStep, recordChoice, saveGame, finishGame, addItem, hasItem } from "./modules/game.js";
 
 
 let gameState = null;
@@ -109,17 +109,22 @@ function showStep(stepId) {
     gameState = goToStep(gameState, stepId);
 
     if (stepId.startsWith("fin")) {
-    gameState = finishGame(gameState);
+        gameState = finishGame(gameState);
+            }
+
+    const etape = story[stepId];
+
+    // Récupère l'objet si la scène en contient un.
+    if (etape.item && !hasItem(gameState, etape.item)) {
+        addItem(gameState, etape.item);
     }
 
     saveGame(gameState);
 
-    const etape = story[stepId];
-
     displayStep(etape, function(nextStep) {
         recordChoice(gameState, nextStep);
         showStep(nextStep);
-    });
+    }, gameState.inventory);
 }
 
 document.querySelector("#resetSession").addEventListener("click", function() {
