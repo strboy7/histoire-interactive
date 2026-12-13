@@ -1,4 +1,11 @@
+import { resetSession, deletePlayerState } from "./modules/storage.js";
 import { story } from "./modules/story.js";
+import { displayStep } from "./modules/ui.js";
+import { startGame, goToStep, recordChoice, saveGame, finishGame } from "./modules/game.js";
+
+
+let gameState = null;
+
 
 // Vérifie les destinations de chaque choix.
 Object.values(story).forEach((etape) => {
@@ -13,6 +20,8 @@ const formulaire = document.querySelector("form");
 const champPrenom = document.querySelector("#playerName");
 const choixPartie = document.querySelector("#choixPartie");
 
+document.querySelector("#resetControls").style.display = "none";
+
 formulaire.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -23,16 +32,17 @@ formulaire.addEventListener("submit", function(event) {
         return;
     }
     sessionStorage.setItem("session:player", prenom);
+    document.querySelector("#resetControls").style.display = "block";
 
-    sessionStorage.setItem("session:runState", JSON.stringify({
-    currentStep: "accueil"
-}));
+    gameState = startGame();
+
+    sessionStorage.setItem("session:runState", JSON.stringify(gameState));
 
     let joueurs = JSON.parse(localStorage.getItem("players:index")) || [];
 
-if (!joueurs.includes(prenom)) {
-    joueurs.push(prenom);
-}
+    if (!joueurs.includes(prenom)) {
+        joueurs.push(prenom);
+    }
 
 localStorage.setItem("players:index", JSON.stringify(joueurs));
 
@@ -47,18 +57,23 @@ localStorage.setItem("players:index", JSON.stringify(joueurs));
       `;
    } else {
        alert("C'est ta première aventure, " + prenom + " !");
+       showStep("accueil");
    }
     
    const boutonReprendre = document.querySelector("#reprendre");
 
    if (boutonReprendre) {
-       boutonReprendre.addEventListener("click", function() {
-              sessionStorage.setItem("session:runState", JSON.stringify(etatSauvegarde));
-              
-              console.log("État restauré :", etatSauvegarde);
-              
-              alert("Partie reprise !");
-       });
+    boutonReprendre.addEventListener("click", function() {
+
+        gameState = etatSauvegarde;
+
+        sessionStorage.setItem("session:runState", JSON.stringify(gameState));
+
+        showStep(gameState.currentStep);
+
+    alert("Partie reprise !");
+
+    });
    }
 
    const boutonNouvellePartie = document.querySelector("#nouvellePartie");
@@ -67,15 +82,15 @@ localStorage.setItem("players:index", JSON.stringify(joueurs));
        boutonNouvellePartie.addEventListener("click", function() {
 
 
-            const nouvelEtat = {
-                currentStep: "accueil"
-            };
+            gameState = startGame();
 
-            sessionStorage.setItem("session:runState", JSON.stringify(nouvelEtat));
-           
-            localStorage.setItem("player:" + prenom + ":state", JSON.stringify(nouvelEtat));
+            sessionStorage.setItem("session:runState", JSON.stringify(gameState));
+
+            saveGame(gameState);
            
             alert("Nouvelle partie commencée !");
+
+            showStep("accueil");
 
         });
     }
@@ -83,4 +98,46 @@ localStorage.setItem("players:index", JSON.stringify(joueurs));
    console.log(etatSauvegarde);
     
     
+});
+
+/**
+ * Affiche une étape de l'aventure.
+ * @param {string} stepId - Identifiant de l'étape à afficher.
+ */
+
+function showStep(stepId) {
+    gameState = goToStep(gameState, stepId);
+
+    if (stepId.startsWith("fin")) {
+    gameState = finishGame(gameState);
+    }
+
+    saveGame(gameState);
+
+    const etape = story[stepId];
+
+    displayStep(etape, function(nextStep) {
+        recordChoice(gameState, nextStep);
+        showStep(nextStep);
+    });
+}
+
+document.querySelector("#resetSession").addEventListener("click", function() {
+    resetSession();
+    location.reload();
+});
+
+document.querySelector("#resetProgress").addEventListener("click", function() {
+    const prenom = sessionStorage.getItem("session:player");
+
+    if (!prenom) {
+        alert("Aucun joueur connecté.");
+        return;
+    }
+
+    deletePlayerState(prenom);
+    sessionStorage.removeItem("session:runState");
+
+    alert("Ta progression a été effacée !");
+    location.reload();
 });

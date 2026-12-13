@@ -6,7 +6,7 @@
 export const story = {
     accueil: {
         title: "SYSTEM FAILURE",
-        text: "Tu arrives à l'université. Les lumières clignotent. Tous les écrans affichent le même message : SYSTEM FAILURE.",
+        text: "Tu arrives à l'université, {prenom}. Les lumières clignotent. Tous les écrans affichent le même message : SYSTEM FAILURE.",
         choices: [
             {
                 text: "Explorer le bâtiment",
@@ -316,6 +316,7 @@ export const story = {
         recherche: {
         title: "La carte d'accès",
         text: "Tu fouilles les bureaux voisins. Sous une pile de documents, tu trouves une carte magnétique portant le logo de l'université.",
+        item: "carteAcces",
         choices: [
             {
                 text: "Utiliser la carte sur la porte",

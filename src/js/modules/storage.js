@@ -43,7 +43,13 @@ export function savePlayerState(name, state) {
  * @param {string} name - Nom du joueur.
  */
 export function deletePlayerState(name) {
-    localStorage.removeItem("player:" + name + ":state");
+    const prefix = "player:" + name + ":";
+
+    Object.keys(localStorage).forEach((key) => {
+        if (key.startsWith(prefix)) {
+            localStorage.removeItem(key);
+        }
+    });
 }
 
 /**

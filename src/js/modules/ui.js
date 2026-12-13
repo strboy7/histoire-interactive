@@ -1,12 +1,37 @@
 /**
  * Affiche une étape de l'histoire.
  * @param {Object} step - Étape actuelle de l'histoire.
+ * @param {Function} onChoice - Fonction exécutée lors d'un choix.
  */
-export function displayStep(step) {
+export function displayStep(step, onChoice) {
     const titre = document.querySelector("#gameTitle");
     const texte = document.querySelector("#gameText");
+    const choixConteneur = document.querySelector("#gameChoices");
+    const bilan = document.querySelector("#gameSummary");
+    bilan.innerHTML = "";
 
     titre.textContent = step.title;
-    texte.textContent = step.text;
+    const prenom = sessionStorage.getItem("session:player");
+    texte.textContent = step.text.replaceAll("{prenom}", prenom);
+    choixConteneur.innerHTML = "";
+
+    step.choices.forEach((choix) => {
+        const bouton = document.createElement("button");
+
+        bouton.textContent = choix.text;
+        bouton.addEventListener("click", function() {
+            onChoice(choix.nextStep);
+        });
+
+        choixConteneur.appendChild(bouton);
+    });
+
+    if (step.choices.length === 0) {
+        const prenom = sessionStorage.getItem("session:player");
+
+        bilan.textContent = `Bravo ${prenom} ! Tu as terminé l'aventure. Nombre de choix effectués : ${JSON.parse(sessionStorage.getItem("session:runState")).choices.length}.`;
+    }
 }
+
+
 

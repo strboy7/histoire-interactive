@@ -15,7 +15,8 @@ body {
     background-color: #1c2230;
     padding: 40px;
     border-radius: 15px;
-    width: 400px;
+    width: min(400px, calc(100vw - 32px));
+    box-sizing: border-box;
     text-align: center;
 }
 
