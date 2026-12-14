@@ -1,39 +1,441 @@
-body {
-    background-color: #10131c;
-    color: white;
-    font-family: Arial, sans-serif;
+/* ==============================
+   1. BASE
+============================== */
 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    min-height: 100vh;
+* {
+    box-sizing: border-box;
 }
 
-.game-card {
-    background-color: #1c2230;
-    padding: 40px;
-    border-radius: 15px;
-    width: min(400px, calc(100vw - 32px));
-    box-sizing: border-box;
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Rajdhani', sans-serif;
+    color: #e8edf5;
+
+    background:
+        linear-gradient(
+            rgba(5, 12, 22, 0.78),
+            rgba(5, 12, 22, 0.88)
+        ),
+        url("../images/campus-gloesener.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* ==============================
+   2. ÉCRAN PRINCIPAL
+============================== */
+
+.home-screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 6%;
+}
+
+.intro-panel {
+    width: min(590px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* ==============================
+   3. IDENTITÉ DU JEU
+============================== */
+
+.welcome-panel {
     text-align: center;
 }
 
-input {
-    padding: 12px;
-    border-radius: 8px;
-    border: none;
-    width: 80%;
-    margin-bottom: 15px;
+.game-logo {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-family: 'Michroma', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: 5px;
 }
 
-button {
-    background-color: #5865f2;
+.logo-system {
+    color: #e8edf5;
+}
+
+.logo-failure {
+    color: #e34d59;
+}
+
+.game-tagline {
+    margin-top: 20px;
+    color: #91a5bd;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.7;
+}
+
+/* ==============================
+   4. PANNEAU D'IDENTIFICATION
+============================== */
+
+.game-card {
+    position: relative;
+    width: 100%;
+    padding: 38px;
+    background: rgba(13, 27, 44, 0.94);
+    border: 1px solid rgba(95, 155, 205, 0.3);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+}
+
+.game-card::before {
+    content: "ACCESS TERMINAL // HEPL";
+    display: block;
+    margin-bottom: 30px;
+    color: #6f91ad;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+}
+
+.login-title {
+    margin: 0 0 25px;
+    color: #e8edf5;
+    font-family: 'Michroma', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+/* ==============================
+   5. FORMULAIRE
+============================== */
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.field-icon {
+    position: absolute;
+    left: 16px;
+    width: 21px;
+    color: #7999b5;
+}
+
+#playerName {
+    width: 100%;
+    padding: 16px 16px 16px 50px;
     color: white;
-    padding: 12px 20px;
+    background: #101f31;
+    border: 1px solid #29445f;
+    outline: none;
+    font-size: 1rem;
+}
+
+#playerName:focus {
+    border-color: #56a8e8;
+}
+
+#playerName::placeholder {
+    color: #71859a;
+}
+
+.start-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 16px;
+    color: white;
+    background: #1769a5;
     border: none;
-    border-radius: 8px;
     cursor: pointer;
-    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: background 0.2s ease;
+}
+
+.start-button:hover {
+    background: #2388ce;
+}
+
+.start-button svg {
+    width: 20px;
+}
+
+/* ==============================
+   6. CHOIX DE PARTIE
+============================== */
+
+#choixPartie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#choixPartie button,
+#resetControls button {
+    padding: 12px 16px;
+    color: #dce8f4;
+    background: #142a40;
+    border: 1px solid #355674;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#choixPartie button:hover,
+#resetControls button:hover {
+    background: #1d4568;
+}
+
+/* ==============================
+   7. COMMANDES DE RÉINITIALISATION
+============================== */
+
+#resetControls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 28px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(95, 155, 205, 0.18);
+}
+
+#resetControls button {
+    padding: 5px 8px;
+    color: #71859a;
+    background: transparent;
+    border: none;
+    font-size: 0.78rem;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+#resetControls button:hover {
+    color: #65baff;
+    opacity: 1;
+}
+
+/* ==============================
+   8. ÉCRAN DE JEU
+============================== */
+
+#game {
+    display: none;
+}
+
+.home-screen.is-playing {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    padding: 30px 5%;
+    align-items: center;
+}
+
+.home-screen.is-playing .intro-panel {
+    width: 100%;
+    max-width: 1400px;
+    gap: 0;
+}
+
+.home-screen.is-playing .welcome-panel,
+.home-screen.is-playing #loginForm,
+.home-screen.is-playing .login-title,
+.home-screen.is-playing #choixPartie {
+    display: none;
+}
+
+.home-screen.is-playing .game-card {
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.home-screen.is-playing .game-card::before {
+    display: none;
+}
+
+/* ==============================
+   9. CONTENU DE L'AVENTURE
+============================== */
+
+.home-screen.is-playing #game {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    grid-template-areas:
+        "title title"
+        "description actions"
+        "inventory actions"
+        "summary summary";
+    gap: 24px;
+    width: 100%;
+}
+
+.scene-title {
+    grid-area: title;
+    margin: 0;
+    padding-bottom: 18px;
+    color: #65baff;
+    border-bottom: 1px solid rgba(101, 186, 255, 0.3);
+    font-family: 'Michroma', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    letter-spacing: 2px;
+}
+
+.scene-description {
+    grid-area: description;
+    margin: 0;
+    padding: 28px;
+    background: rgba(17, 35, 55, 0.85);
+    border: 1px solid rgba(95, 155, 205, 0.25);
+    color: #d5e0eb;
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+    line-height: 1.8;
+}
+
+.scene-inventory {
+    grid-area: inventory;
+    padding: 16px 22px;
+    color: #9dc9ed;
+    background: rgba(17, 35, 55, 0.65);
+    border-left: 3px solid #398cc9;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.scene-actions {
+    grid-area: actions;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+}
+
+.choice-card {
+    width: 100%;
+    padding: 20px;
+    color: #e8edf5;
+    background: #142a40;
+    border: 1px solid #355674;
+    text-align: left;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.choice-card:hover {
+    background: #1d4568;
+    border-color: #65baff;
+}
+
+#gameSummary {
+    grid-area: summary;
+    color: #8fc9f5;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+/* ==============================
+   10. PIED DE PAGE
+============================== */
+
+.screen-footer {
+    position: fixed;
+    right: 20px;
+    bottom: 12px;
+    color: #60758b;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    pointer-events: none;
+}
+
+/* ==============================
+   11. RESPONSIVE
+============================== */
+
+@media (max-width: 750px) {
+
+    .home-screen {
+        padding: 30px 5%;
+    }
+
+    .game-card {
+        padding: 25px;
+    }
+
+    .home-screen.is-playing {
+        align-items: flex-start;
+        padding: 25px 5%;
+    }
+
+    .home-screen.is-playing #game {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "title"
+            "description"
+            "inventory"
+            "actions"
+            "summary";
+        gap: 18px;
+    }
+
+    .scene-description {
+        padding: 20px;
+    }
+
+    .scene-actions {
+        gap: 10px;
+    }
+
+    .choice-card {
+        padding: 16px;
+    }
+
+    .screen-footer {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .game-logo {
+        letter-spacing: 2px;
+    }
+
+    .game-tagline {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+    }
+
+    .game-card {
+        padding: 20px;
+    }
 }

@@ -11,14 +11,15 @@ Ses décisions influenceront le déroulement de l'histoire et pourront conduire 
 ## Fonctionnalités
 
 - Identification du joueur par son prénom.
-- Personnalisation de l'histoire.
+- Personnalisation de l'histoire en fonction du joueur.
 - Histoire interactive avec plusieurs chemins possibles.
 - Quatre fins différentes.
 - Inventaire permettant de récupérer des objets.
-- Sauvegarde automatique de la progression.
-- Possibilité de reprendre une partie.
+- Sauvegarde de la progression.
+- Possibilité de reprendre une partie précédemment commencée.
 - Possibilité de commencer une nouvelle aventure.
-- Réinitialisation de la session et suppression de la progression.
+- Réinitialisation de la session.
+- Suppression de la progression du joueur.
 
 ## Technologies utilisées
 
@@ -33,20 +34,22 @@ Ses décisions influenceront le déroulement de l'histoire et pourront conduire 
 
 ```text
 histoire-interactive/
+├── README.md
 ├── docs/
 │   └── propositions.md
-├── src/
-│   ├── index.html
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       ├── main.js
-│       └── modules/
-│           ├── game.js
-│           ├── storage.js
-│           ├── story.js
-│           └── ui.js
-└── README.md
+└── src/
+    ├── index.html
+    ├── css/
+    │   └── style.css
+    ├── images/
+    │   └── campus-gloesener.png
+    └── js/
+        ├── main.js
+        └── modules/
+            ├── game.js
+            ├── storage.js
+            ├── story.js
+            └── ui.js
 ```
 
 ## Installation et lancement

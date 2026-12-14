@@ -1,7 +1,13 @@
-import { resetSession, deletePlayerState } from "./modules/storage.js";
+import {
+    resetSession,
+    deletePlayerState,
+    getPlayers,
+    savePlayers,
+    getPlayerState
+} from "./modules/storage.js";
 import { story } from "./modules/story.js";
 import { displayStep } from "./modules/ui.js";
-import { startGame, goToStep, recordChoice, saveGame, finishGame, addItem, hasItem } from "./modules/game.js";
+import { startGame, goToStep, recordChoice, saveGame, finishGame, addItem, hasItem, resumeGame } from "./modules/game.js";
 
 
 let gameState = null;
@@ -38,17 +44,15 @@ formulaire.addEventListener("submit", function(event) {
 
     sessionStorage.setItem("session:runState", JSON.stringify(gameState));
 
-    let joueurs = JSON.parse(localStorage.getItem("players:index")) || [];
+    let joueurs = getPlayers();
 
     if (!joueurs.includes(prenom)) {
         joueurs.push(prenom);
     }
 
-localStorage.setItem("players:index", JSON.stringify(joueurs));
+    savePlayers(joueurs);
 
-    const sauvegarde = localStorage.getItem("player:" + prenom + ":state");
-
-    const etatSauvegarde = sauvegarde ? JSON.parse(sauvegarde) : null;
+    const etatSauvegarde = getPlayerState(prenom);
     
    if (etatSauvegarde) {
       choixPartie.innerHTML = `
@@ -65,7 +69,7 @@ localStorage.setItem("players:index", JSON.stringify(joueurs));
    if (boutonReprendre) {
     boutonReprendre.addEventListener("click", function() {
 
-        gameState = etatSauvegarde;
+        gameState = resumeGame(etatSauvegarde);
 
         sessionStorage.setItem("session:runState", JSON.stringify(gameState));
 
@@ -95,7 +99,6 @@ localStorage.setItem("players:index", JSON.stringify(joueurs));
         });
     }
 
-   console.log(etatSauvegarde);
     
     
 });
